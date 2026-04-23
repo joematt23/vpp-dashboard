@@ -1,0 +1,195 @@
+
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-sans)}
+  .page{padding:20px 0 40px;color:var(--color-text-primary)}
+  .sec-label{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.07em;color:var(--color-text-tertiary);margin:0 0 10px}
+  .divider{border:none;border-top:1px solid var(--color-border-tertiary);margin:28px 0}
+  .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px}
+  .stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px 16px}
+  .stat-label{font-size:12px;color:var(--color-text-secondary);margin-bottom:5px}
+  .stat-val{font-size:24px;font-weight:500;line-height:1}
+  .stat-sub{font-size:11px;color:var(--color-text-tertiary);margin-top:4px}
+  .chart-grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:8px}
+  .chart-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:8px}
+  .chart-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:16px}
+  .chart-title{font-size:13px;font-weight:500;margin-bottom:3px}
+  .chart-sub{font-size:11px;color:var(--color-text-tertiary);margin-bottom:12px}
+  .legend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+  .leg{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--color-text-secondary)}
+  .legsq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+  .note-bar{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:12px;color:var(--color-text-secondary);border-left:3px solid #EF9F27;border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;margin-top:16px}
+  .brand-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:8px}
+  .brand-card{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+  .brand-name{font-size:13px;font-weight:500;margin-bottom:2px}
+  .brand-mw{font-size:22px;font-weight:500;margin:6px 0 2px}
+  .brand-sub{font-size:11px;color:var(--color-text-tertiary);margin-bottom:10px}
+  .pill{display:inline-block;font-size:10px;font-weight:500;padding:2px 7px;border-radius:99px;margin-right:3px;margin-bottom:3px}
+  .p-green{background:#EAF3DE;color:#27500A}
+  .p-blue{background:#E6F1FB;color:#0C447C}
+  .p-purple{background:#EEEDFE;color:#3C3489}
+  .p-amber{background:#FAEEDA;color:#633806}
+  .p-gray{background:#F1EFE8;color:#444441}
+</style>
+
+<div class="page">
+  <h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden">VPP Summary dashboard showing approved and in-queue capacity by brand, market and price zone</h2>
+
+  <div class="sec-label">Fleet at a glance</div>
+  <div class="stat-grid">
+    <div class="stat"><div class="stat-label">Total approved</div><div class="stat-val">64.8 MW</div><div class="stat-sub">across SE2, SE3, SE4</div></div>
+    <div class="stat"><div class="stat-label">In queue with SvK</div><div class="stat-val">4.3 MW</div><div class="stat-sub">Emulate FCR-D pending</div></div>
+    <div class="stat"><div class="stat-label">Total fleet potential</div><div class="stat-val">69.1 MW</div><div class="stat-sub">approved + in queue</div></div>
+    <div class="stat"><div class="stat-label">Active markets</div><div class="stat-val">3</div><div class="stat-sub">FCR-D · FCR-N · mFRR</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Capacity by market</div>
+  <div class="chart-grid-3">
+    <div class="chart-card">
+      <div class="chart-title">FCR-D</div>
+      <div class="chart-sub">27.5 MW approved · 4.3 MW queued</div>
+      <div style="position:relative;height:160px"><canvas id="cFCRD" role="img" aria-label="FCR-D capacity donut chart by price zone">SE2 2.2MW, SE3 17.6MW, SE4 7.7MW approved</canvas></div>
+      <div class="legend">
+        <div class="leg"><div class="legsq" style="background:#185FA5"></div>SE3 17.6 MW</div>
+        <div class="leg"><div class="legsq" style="background:#1D9E75"></div>SE4 7.7 MW</div>
+        <div class="leg"><div class="legsq" style="background:#888780"></div>SE2 2.2 MW</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">FCR-N</div>
+      <div class="chart-sub">25.3 MW approved · all Pixii</div>
+      <div style="position:relative;height:160px"><canvas id="cFCRN" role="img" aria-label="FCR-N capacity donut chart by price zone">SE2 1.1MW, SE3 16.5MW, SE4 7.7MW approved</canvas></div>
+      <div class="legend">
+        <div class="leg"><div class="legsq" style="background:#185FA5"></div>SE3 16.5 MW</div>
+        <div class="leg"><div class="legsq" style="background:#1D9E75"></div>SE4 7.7 MW</div>
+        <div class="leg"><div class="legsq" style="background:#888780"></div>SE2 1.1 MW</div>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">mFRR</div>
+      <div class="chart-sub">12 MW approved · Polarium joining soon</div>
+      <div style="position:relative;height:160px"><canvas id="cMFRR" role="img" aria-label="mFRR capacity donut chart by price zone">SE3 8MW, SE4 4MW approved, Polarium planned</canvas></div>
+      <div class="legend">
+        <div class="leg"><div class="legsq" style="background:#185FA5"></div>SE3 8 MW</div>
+        <div class="leg"><div class="legsq" style="background:#1D9E75"></div>SE4 4 MW</div>
+        <div class="leg"><div class="legsq" style="background:#EF9F27"></div>Polarium — planned</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Capacity by price zone — approved vs in queue</div>
+  <div style="position:relative;height:240px;margin-bottom:10px">
+    <canvas id="cZones" role="img" aria-label="Grouped bar chart of approved and in-queue MW per price zone across three markets">SE3 approved 42.1MW queued 3.2MW, SE4 approved 19.4MW queued 2.1MW, SE2 approved 3.3MW</canvas>
+  </div>
+  <div class="legend" style="justify-content:center;margin-bottom:20px">
+    <div class="leg"><div class="legsq" style="background:#185FA5"></div>Approved</div>
+    <div class="leg"><div class="legsq" style="background:#B5D4F4;border:0.5px solid #85B7EB"></div>In queue</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">Fleet by battery brand</div>
+  <div class="brand-row">
+    <div class="brand-card">
+      <div class="brand-name">Pixii</div>
+      <div class="brand-mw">63.7 MW</div>
+      <div class="brand-sub">All approved · SE2, SE3, SE4</div>
+      <span class="pill p-green">FCR-D</span><span class="pill p-blue">FCR-N</span><span class="pill p-purple">mFRR</span>
+      <div style="position:relative;height:130px;margin-top:10px">
+        <canvas id="cPixii" role="img" aria-label="Pixii capacity split by market: FCR-D 26.4MW, FCR-N 25.3MW, mFRR 12MW">FCR-D 26.4MW, FCR-N 25.3MW, mFRR 12MW</canvas>
+      </div>
+    </div>
+    <div class="brand-card">
+      <div class="brand-name">Emulate</div>
+      <div class="brand-mw">1.1 <span style="font-size:14px;font-weight:400;color:var(--color-text-tertiary)">approved</span></div>
+      <div class="brand-sub">4.3 MW in queue with SvK · FCR-D only</div>
+      <span class="pill p-green">FCR-D</span><span class="pill p-amber">pilot</span>
+      <div style="position:relative;height:130px;margin-top:10px">
+        <canvas id="cEmulate" role="img" aria-label="Emulate capacity: 1.08MW approved in SE3, 4.28MW in queue across SE3 and SE4">Approved SE3 1.08MW, In queue SE3 3.24MW + SE4 2.12MW</canvas>
+      </div>
+    </div>
+    <div class="brand-card" style="border:1.5px dashed var(--color-border-secondary)">
+      <div class="brand-name">Polarium</div>
+      <div class="brand-mw" style="color:var(--color-text-tertiary)">— MW</div>
+      <div class="brand-sub">Onboarding underway · applications planned</div>
+      <span class="pill p-green">FCR-D planned</span><span class="pill p-purple">mFRR planned</span>
+      <div style="margin-top:16px;font-size:12px;color:var(--color-text-tertiary);line-height:1.6">
+        Polarium batteries will appear here once SvK applications are submitted. SE3 FCR-D and mFRR are the primary targets for the first cohort.
+      </div>
+    </div>
+  </div>
+
+  <div class="note-bar">
+    4.3 MW currently in queue — all Emulate FCR-D (BESS2–4 in SE3, BESS1–2 in SE4). Polarium applications not yet submitted; fleet figures will update when entries are added to the Pre-Qualification Applications Database.
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const blue   = '#185FA5';
+const teal   = '#1D9E75';
+const gray   = '#888780';
+const amber  = '#EF9F27';
+const blueL  = '#B5D4F4';
+const tealL  = '#9FE1CB';
+const grayL  = '#D3D1C7';
+
+const donutOpts = (data, colors) => ({
+  type:'doughnut',
+  data:{datasets:[{data,backgroundColor:colors,borderWidth:0,hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'68%',plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>' '+i.raw.toFixed(1)+' MW'}}}}
+});
+
+new Chart(document.getElementById('cFCRD'), donutOpts([17.6,7.7,2.2],[blue,teal,gray]));
+new Chart(document.getElementById('cFCRN'), donutOpts([16.5,7.7,1.1],[blue,teal,gray]));
+new Chart(document.getElementById('cMFRR'), donutOpts([8,4,1],[blue,teal,amber]));
+
+new Chart(document.getElementById('cZones'),{
+  type:'bar',
+  data:{
+    labels:['SE3','SE4','SE2'],
+    datasets:[
+      {label:'Approved',data:[42.1,19.4,3.3],backgroundColor:blue,borderRadius:4},
+      {label:'In queue',data:[3.2,2.1,0],backgroundColor:blueL,borderRadius:4}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>' '+i.raw.toFixed(1)+' MW'}}},
+    scales:{
+      x:{grid:{display:false},ticks:{color:'#888780',font:{size:12}}},
+      y:{grid:{color:'rgba(136,135,128,0.15)'},ticks:{color:'#888780',font:{size:11},callback:v=>v+' MW'},title:{display:false}}
+    }
+  }
+});
+
+new Chart(document.getElementById('cPixii'),{
+  type:'doughnut',
+  data:{datasets:[{data:[26.4,25.3,12],backgroundColor:[blue,teal,'#534AB7'],borderWidth:0,hoverOffset:4}]},
+  options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>' '+i.raw.toFixed(1)+' MW'}}}}
+});
+
+new Chart(document.getElementById('cEmulate'),{
+  type:'bar',
+  data:{
+    labels:['SE3 BESS1','SE3 BESS2','SE3 BESS3','SE3 BESS4','SE4 BESS1','SE4 BESS2'],
+    datasets:[{
+      data:[1.08,1.08,1.08,1.08,1.06,1.06],
+      backgroundColor:[teal,tealL,tealL,tealL,tealL,tealL],
+      borderRadius:3,borderWidth:0
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false},tooltip:{callbacks:{label:i=>' '+i.raw.toFixed(2)+' MW'}}},
+    scales:{
+      x:{display:false,max:1.4},
+      y:{grid:{display:false},ticks:{color:'#888780',font:{size:10}}}
+    }
+  }
+});
+</script>
